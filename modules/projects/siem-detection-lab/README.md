@@ -141,11 +141,6 @@ How we fixed it
 
 rule 100100 was failing  because <same_srcip /> does not work with Windows Eventchannel logs. While your XML syntax is valid, Windows events decoded via eventchannel do not populate the standard static srcip field. Instead, they store the source IP inside a dynamic JSON field (win.eventdata.ipAddress).
 
-### ssh passwordless authentication wazuh manager to pfsense
-if you ssh with `sudo ssh -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1` you will get the following error.
-<img width="977" height="94" alt="image" src="https://github.com/user-attachments/assets/aff43f45-04f5-492e-b9ea-ff4a8fa76864" />
-
-FIPS (Federal Information Processing Standards) is a strict U.S. government security standard often enabled on enterprise Linux systems (like RHEL, Rocky Linux, or Amazon Linux, which Wazuh images commonly use). Under FIPS 140-2/140-3 rules, Ed25519 is not an approved algorithm, so OpenSSH refuses to create or use it.
 
 
 
