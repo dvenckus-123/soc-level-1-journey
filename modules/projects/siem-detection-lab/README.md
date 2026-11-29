@@ -184,3 +184,39 @@ sudo ssh -o KexAlgorithms=ecdh-sha2-nistp256 -i /root/.ssh/id_rsa wazuh-ar@192.1
 
 • When Wazuh runs automated tasks in the background (like blocking an IP on pfSense), it runs a basic ssh command without your manual -o fix, which would make it fail again.
 • Saving that setting in /root/.ssh/config acts like a permanent rulebook—every time Wazuh connects to pfSense automatically, it uses the FIPS-approved settings behind the scenes without you needing to type them. (chmod 600 just locks the file so only root can read or edit it.)
+
+
+### passwordless, least-privilege SSH + pfctl access from the Wazuh manager to pfSense.
+
+## Lessons Learned / What Broke & How It Was Resolved
+
+### 1. `sudo` prompted for a password when calling `pfctl` without full path
+* **What broke:** Running `sudo pfctl ...` over SSH prompted for a password instead of executing silently.
+* **Root cause:** `sudoers` enforces strict path matching. Because the rule in pfSense was defined as `/sbin/pfctl`, calling `pfctl` without `/sbin/` did not match.
+* **Resolution:** Explicitly called the full binary path (`/sbin/pfctl`) in all remote SSH commands and scripts.
+
+### 2. `sudo` rejected command flags and IP arguments
+* **What broke:** Running `sudo /sbin/pfctl -t wazuh_blocklist -T add 192.168.10.100` failed with `sudo: a password is required`.
+* **Root cause:** Defining the **Command List** in pfSense (`System > sudo`) as `/sbin/pfctl` without a wildcard only permits executing `pfctl` with zero arguments.
+* **Resolution:** Updated **Command List** in pfSense `System > sudo` to `/sbin/pfctl *` (with a space before the `*`) to permit passing table and action flags.
+
+### 3. Local `sudo` prompt on the Wazuh manager masked the SSH output
+* **What broke:** Running `sudo ssh ...` from the `wazuh-user` account immediately returned `sudo: a password is required` before an SSH connection was even attempted.
+* **Root cause:** The local `sudo` wrapper on the Wazuh Linux host prompted for `wazuh-user`'s password without a TTY, which looked identical to a remote pfSense `sudo` failure.
+* **Resolution:** Switched directly to the `root` account (`sudo su -`) before testing `ssh`, which also accurately mirrors how Wazuh's `wazuh-execd` daemon executes active response scripts natively as `root`.
+
+### 4. SSH connection rejected due to FIPS mode key exchange restrictions
+* **What broke:** Standard `ssh` failed with `Key exchange type c25519 is not allowed in FIPS mode` (and an initial typo of `ecdh-sha256` failed with `Bad SSH2 cipher spec`).
+* **Root cause:** The Wazuh server operates with FIPS cryptographic policies enabled, blocking Curve25519 (`c25519`) key exchange in favor of NIST curves.
+* **Resolution:** Passed `-o KexAlgorithms=ecdh-sha2-nistp256` in the SSH command to negotiate a FIPS-compliant key exchange with pfSense.
+
+### 5. `admins` group membership overrode the `NOPASSWD` rule
+* **What broke:** Even with `wazuh-ar ALL=(root) NOPASSWD: /sbin/pfctl *` configured, remote `sudo` commands still failed with `sudo: a terminal is required to read the password`.
+* **Root cause:** `wazuh-ar` had been added to the `admins` group. Running `sudo -l` on pfSense revealed two matching entries in order:
+  ```text
+  (root) NOPASSWD: /sbin/pfctl *
+  (root) ALL
+  ```
+  Because `sudoers` evaluates rules top-to-bottom and applies the **last matching rule**, `%admins ALL=(root) ALL` overrode the `NOPASSWD` rule.
+* **Resolution:** Removed `wazuh-ar` from the `admins` group in `System > User Manager` and assigned only **User - System: Shell account access**. This eliminated the `(root) ALL` override while tightening the account to true least privilege.
+
