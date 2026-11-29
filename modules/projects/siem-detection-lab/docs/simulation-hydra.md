@@ -23,7 +23,7 @@ Firewall > Rules > WAN: add a Block rule with source = that alias, placed above 
 ### SSH access from the Wazuh manager to pfSense
 System > Advanced > Admin Access: enable Secure Shell on pfSense.
 
-Create SSH authentication key pairs (private & public key with RSA (4096-bit)) on wazuh manager:
+Create SSH authentication key pairs (private & public key with RSA (4096-bit)) on wazuh manager to connect passwordless:
 * sudo ssh-keygen -t rsa -b 4096 -f /root/.ssh/id_rsa -N ""
 * copy the public key sudo cat /root/.ssh/id_rsa.pub
 
@@ -47,6 +47,17 @@ New user acount wazuh-ar seen in users:
 
 • Once you are authenticated, SSH does not use your RSA keys to encrypt your ongoing terminal session or file transfers, because RSA is too slow for bulk data.
 • Instead, during the initial handshake, both machines agree on a temporary, shared secret key using a key-exchange protocol (like ECDH). They then use fast symmetric encryption (like AES-256) to scramble all your actual traffic, which provides confidentiality.
+
+
+if you try to enter command on wazuh manager: sudo ssh -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1, you will get an error kex_gen_client: Key exchange type c25519 is not allowed in FIPS mode:
+
+<img width="979" height="102" alt="image" src="https://github.com/user-attachments/assets/67378f09-46e9-4982-9706-3b9e4e8158d0" />
+
+more details on this in [lessons learned]()
+
+1. What is FIPS?
+
+FIPS (Federal Information Processing Standards) is a strict U.S. government security standard. When a Linux server has FIPS mode turned on, it only allows government-approved encryption methods and completely blocks everything else—even modern algorithms that are normally considered safe.
 
 
 
