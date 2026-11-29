@@ -53,11 +53,16 @@ if you try to enter command on wazuh manager: sudo ssh -i /root/.ssh/id_rsa wazu
 
 <img width="979" height="102" alt="image" src="https://github.com/user-attachments/assets/67378f09-46e9-4982-9706-3b9e4e8158d0" />
 
-more details on this in [lessons learned]()
+more details on this in [lessons learned](docs/lessons-learned.md) document.
 
-1. What is FIPS?
 
-FIPS (Federal Information Processing Standards) is a strict U.S. government security standard. When a Linux server has FIPS mode turned on, it only allows government-approved encryption methods and completely blocks everything else—even modern algorithms that are normally considered safe.
+we need to use `sudo ssh -o KexAlgorithms=ecdh-sha2-nistp256 -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1`
+
+
+
+The Fix: Adding -o KexAlgorithms=ecdh-sha2-nistp256 forced SSH to skip the blocked c25519 method and use ecdh-sha2-nistp256 instead. Because that method is FIPS-approved, the tunnel succeeded and your RSA key logged you in:
+<img width="1403" height="50" alt="image" src="https://github.com/user-attachments/assets/5c78d8f0-5011-458e-b323-43b4a96d936c" />
+
 
 
 
