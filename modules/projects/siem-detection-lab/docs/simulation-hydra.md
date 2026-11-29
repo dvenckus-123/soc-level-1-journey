@@ -1,5 +1,7 @@
 ## Wazuh active response to pfSense (for build log)
 
+### A block list on pfSense that persists across reloads
+
 Need to set up an automated, dynamically updated IP blocklist in pfSense (for Wazuh active response) that survives firewall rule reloads. Wazuh will dynamically inject attacker IP addresses into this list in real time.
 
 * Create an empty alias (Firewall > Aliases): Creating the alias in the GUI tells pfSense to build a persistent in-memory table (wazuh_blocklist). Alias is a container that holds items such as IP addresses and lets you reference them with a single name and can be used in a firewall rule.
@@ -16,6 +18,35 @@ Firewall > Rules > WAN: add a Block rule with source = that alias, placed above 
 (Optional: Check Log packets that are handled by this rule under Extra Options if you want to see blocked attempts in Status > System Logs > Firewall)
 
 <img width="1725" height="218" alt="image" src="https://github.com/user-attachments/assets/5bc63526-48cb-4682-9069-71a63c16d98d" />
+
+
+### SSH access from the Wazuh manager to pfSense
+System > Advanced > Admin Access: enable Secure Shell on pfSense.
+
+Create SSH authentication key pairs (private & public key with RSA (4096-bit)) on wazuh manager:
+* sudo ssh-keygen -t rsa -b 4096 -f /root/.ssh/id_rsa -N ""
+* copy the public key sudo cat /root/.ssh/id_rsa.pub
+
+Next, in pfSense:
+Go to System > User Manager and click Add.
+
+username: wazuh-ar
+group member: add it to admins.
+paste public key you copied into the Authorized SSH Keys box. (private key stays on wazuh manager and is used to prove your identity (authentication) when connecting to pfsense)
+
+New user acount wazuh-ar seen in users:
+<img width="1422" height="214" alt="image" src="https://github.com/user-attachments/assets/6d254e4c-8538-4804-b57d-a1946fefccd5" />
+
+
+1. Authentication & Integrity (Your RSA Key Pair)
+
+• Digital Signatures: When your Wazuh server connects to a remote machine (pfSense), the remote machine sends a random challenge. Your server uses its private key (/root/.ssh/id_rsa) to cryptographically sign that challenge.
+• Verification: The remote machine (pfsense) uses your public key (/root/.ssh/id_rsa.pub) to verify the signature. Because only your private key could have created that exact signature, this proves your identity (authentication) and proves the challenge wasn't altered in transit (integrity).
+
+2. Confidentiality (Symmetric Encryption)
+
+• Once you are authenticated, SSH does not use your RSA keys to encrypt your ongoing terminal session or file transfers, because RSA is too slow for bulk data.
+• Instead, during the initial handshake, both machines agree on a temporary, shared secret key using a key-exchange protocol (like ECDH). They then use fast symmetric encryption (like AES-256) to scramble all your actual traffic, which provides confidentiality.
 
 
 
