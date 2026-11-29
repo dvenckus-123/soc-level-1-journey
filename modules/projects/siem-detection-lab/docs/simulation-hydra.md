@@ -64,10 +64,51 @@ Adding `-o KexAlgorithms=ecdh-sha2-nistp256` forced SSH to skip the blocked c255
 <img width="1403" height="50" alt="image" src="https://github.com/user-attachments/assets/5c78d8f0-5011-458e-b323-43b4a96d936c" />
 
 
+### passwordless, least-privilege SSH + pfctl access from the Wazuh manager to pfSense.
+
 Give wazuh-ar passwordless sudo permissions
 
 * Install the sudo package on pfSense. Go to System > Package Manager > Available Packages, search for sudo, and install it. sudo allows delegation of privileges to users in the shell so commands can be run as other users, such as root.
-* 
+
+
+
+
+1. Install sudo on pfSense
+
+1. Navigate to System > Package Manager > Available Packages.
+2. Search for sudo and install it.
+
+2. Create a Restricted wazuh-ar User on pfSense
+
+1. Go to System > User Manager and click Add.
+2. Set Username to wazuh-ar with a strong password.
+3. Do not add the user to the admins group (keep it out of all admin groups).
+4. Paste the Wazuh manager's /root/.ssh/id_rsa.pub public key into Authorized SSH Keys.
+5. Save the user, then edit it and under Effective Privileges, assign User - System: Shell account access so SSH drops into a shell instead of the pfSense console menu.
+
+3. Configure Granular Passwordless sudo for pfctl
+
+1. Navigate to System > sudo.
+2. Add a rule with the following settings:
+	• User/Group: User: wazuh-ar
+	• Run As: User: root
+	• No Password: Checked (NOPASSWD)
+	• Command List: /sbin/pfctl * (the trailing wildcard is required to allow flags and IP arguments)
+3. Click Save.
+
+4. Configure SSH Client on Wazuh Manager (FIPS-Compatible)
+
+Because the Wazuh server runs in FIPS mode (which blocks curve25519 key exchange), specify a FIPS-approved NIST algorithm (ecdh-sha2-nistp256) when connecting to pfSense:
+(test IP to confirm all working)
+`ssh -o KexAlgorithms=ecdh-sha2-nistp256 -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1 "sudo /sbin/pfctl -t wazuh_blocklist -T add 192.168.10.100"`
+
+1/1 address added confirmation: 
+<img width="1442" height="73" alt="image" src="https://github.com/user-attachments/assets/28baab50-81bb-4c57-bdf0-083ed25fb960" />
+
+in pfsense GUI. Diagnostics > Table. confirmation 192.168.10.100 sits in the table.
+
+<img width="1424" height="161" alt="image" src="https://github.com/user-attachments/assets/9ef55eb6-a8ff-4849-b199-39eb585ea59d" />
+
 
 
 <br><br>
