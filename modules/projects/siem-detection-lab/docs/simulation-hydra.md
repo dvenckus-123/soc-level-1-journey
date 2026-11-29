@@ -60,11 +60,14 @@ we need to use `sudo ssh -o KexAlgorithms=ecdh-sha2-nistp256 -i /root/.ssh/id_rs
 
 
 
-The Fix: Adding -o KexAlgorithms=ecdh-sha2-nistp256 forced SSH to skip the blocked c25519 method and use ecdh-sha2-nistp256 instead. Because that method is FIPS-approved, the tunnel succeeded and your RSA key logged you in:
+Adding `-o KexAlgorithms=ecdh-sha2-nistp256` forced SSH to skip the blocked c25519 method and use ecdh-sha2-nistp256 instead. Because that method is FIPS-approved, the tunnel succeeded and your RSA key logged you in:
 <img width="1403" height="50" alt="image" src="https://github.com/user-attachments/assets/5c78d8f0-5011-458e-b323-43b4a96d936c" />
 
 
+Give wazuh-ar passwordless sudo permissions
 
+* Install the sudo package on pfSense. Go to System > Package Manager > Available Packages, search for sudo, and install it. sudo allows delegation of privileges to users in the shell so commands can be run as other users, such as root.
+* 
 
 
 <br><br>
