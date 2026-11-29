@@ -1,6 +1,24 @@
 ## Wazuh active response to pfSense (for build log)
 
-* 
+Need to set up an automated, dynamically updated IP blocklist in pfSense (for Wazuh active response) that survives firewall rule reloads. Wazuh will dynamically inject attacker IP addresses into this list in real time.
+
+* Create an empty alias (Firewall > Aliases): Creating the alias in the GUI tells pfSense to build a persistent in-memory table (wazuh_blocklist). Alias is a container that holds items such as IP addresses and lets you reference them with a single name and can be used in a firewall rule.
+
+<img width="1722" height="159" alt="image" src="https://github.com/user-attachments/assets/131e12a2-2485-45ea-98bb-afb7960614db" />
+
+Firewall > Rules > WAN: add a Block rule with source = that alias, placed above the RDP port-forward rule so it's evaluated first.
+• Action: Block 
+• Interface: WAN 
+• Address Family: IPv4
+• Protocol: Change TCP to Any (If an attacker scans you via UDP or ICMP, TCP alone won't block them).
+• Source: Address or Alias -> wazuh_blocklist 
+• Destination: Any 
+(Optional: Check Log packets that are handled by this rule under Extra Options if you want to see blocked attempts in Status > System Logs > Firewall)
+
+<img width="1725" height="218" alt="image" src="https://github.com/user-attachments/assets/5bc63526-48cb-4682-9069-71a63c16d98d" />
+
+
+
 
 <br><br>
 
