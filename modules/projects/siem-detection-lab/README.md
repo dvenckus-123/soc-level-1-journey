@@ -141,9 +141,44 @@ How we fixed it
 
 rule 100100 was failing  because <same_srcip /> does not work with Windows Eventchannel logs. While your XML syntax is valid, Windows events decoded via eventchannel do not populate the standard static srcip field. Instead, they store the source IP inside a dynamic JSON field (win.eventdata.ipAddress).
 
+### ssh passwordless authentication wazuh manager to pfsense
+if you ssh with `sudo ssh -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1` you will get the following error.
+<img width="977" height="94" alt="image" src="https://github.com/user-attachments/assets/aff43f45-04f5-492e-b9ea-ff4a8fa76864" />
+
+FIPS (Federal Information Processing Standards) is a strict U.S. government security standard often enabled on enterprise Linux systems (like RHEL, Rocky Linux, or Amazon Linux, which Wazuh images commonly use). Under FIPS 140-2/140-3 rules, Ed25519 is not an approved algorithm, so OpenSSH refuses to create or use it.
+
+
 
 Fix the Source IP Tag:
 Replace <same_srcip /> with <same_field>win.eventdata.ipAddress</same_field>
 
 <br>
 stopped seeing suricata alerts in wazuh (logall was set to no, also local_rules.xml & local_Decoder.xml blocks were completely gone from the ossec.conf in wazuh manager. )
+
+---
+
+<br>
+
+### ssh authentication failed with c25519 explanation
+
+<img width="979" height="102" alt="image" src="https://github.com/user-attachments/assets/67378f09-46e9-4982-9706-3b9e4e8158d0" />
+
+1. What is FIPS?
+
+FIPS (Federal Information Processing Standards) is a strict U.S. government security standard. When a Linux server has FIPS mode turned on, it only allows government-approved encryption methods and completely blocks everything else—even modern algorithms that are normally considered safe.
+
+2. Why the First Command Failed
+
+sudo ssh -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1
+• The Problem: Setting up an SSH connection takes two steps: first creating a secure encrypted tunnel (Key Exchange), and second checking your RSA key to log you in.
+• Even though your RSA login key was FIPS-approved, SSH tried to build the initial tunnel using a default method called c25519. Because c25519 is not on the FIPS approved list, your Wazuh server blocked the connection before it could even use your RSA key.
+
+3. Why the Second Command Worked
+
+sudo ssh -o KexAlgorithms=ecdh-sha2-nistp256 -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1
+• The Fix: Adding -o KexAlgorithms=ecdh-sha2-nistp256 forced SSH to skip the blocked c25519 method and use ecdh-sha2-nistp256 instead. Because that method is FIPS-approved, the tunnel succeeded and your RSA key logged you in.
+
+4. Why the /root/.ssh/config Step is Crucial
+
+• When Wazuh runs automated tasks in the background (like blocking an IP on pfSense), it runs a basic ssh command without your manual -o fix, which would make it fail again.
+• Saving that setting in /root/.ssh/config acts like a permanent rulebook—every time Wazuh connects to pfSense automatically, it uses the FIPS-approved settings behind the scenes without you needing to type them. (chmod 600 just locks the file so only root can read or edit it.)
