@@ -1,8 +1,8 @@
 ## Wazuh active response to pfSense (for build log)
 
-### A block list on pfSense that persists across reloads
+### create  a block list on pfsense
 
-Need to set up an automated, dynamically updated IP blocklist in pfSense (for Wazuh active response) that survives firewall rule reloads. Wazuh will dynamically inject attacker IP addresses into this list in real time.
+Need to set up an automated, dynamically updated IP blocklist in pfSense (for Wazuh active response). Wazuh will dynamically inject attacker IP addresses into this list in real time.
 
 * Create an empty alias (Firewall > Aliases): Creating the alias in the GUI tells pfSense to build a persistent in-memory table (wazuh_blocklist). Alias is a container that holds items such as IP addresses and lets you reference them with a single name and can be used in a firewall rule.
 
@@ -31,7 +31,7 @@ Next, in pfSense:
 Go to System > User Manager and click Add.
 
 username: wazuh-ar
-group member: add it to admins.
+group member: nothing, dont add it to admins.
 paste public key you copied into the Authorized SSH Keys box. (private key stays on wazuh manager and is used to prove your identity (authentication) when connecting to pfsense)
 
 New user acount wazuh-ar seen in users:
@@ -217,3 +217,15 @@ Checking Active Directory after the fact: Bob's account was locked out. The lock
 - **On Hydra's own output:** it reported no valid password found and connection errors, but that's a limitation of Hydra's experimental RDP module reporting back to the attacker, not a sign the attack had no effect. The failed logons and the resulting lockout show the attempts genuinely reached Windows.
 
 **What this confirms about the lab:** the full detection chain works end to end — perimeter (port forward + Suricata), host (Windows auditing via the Wazuh agent), SIEM correlation (the custom rule), and automated response (AD lockout) — with no manual intervention at any layer.
+
+
+**Next steps (analyst actions)**
+
+The lockout contained the account, but the source IP is still able to reach PC1's RDP port. A real analyst would typically:
+
+1. **Block the source IP at the firewall**. Add 172.16.10.10 to a pfSense alias and a block rule on the WAN interface, so it can't retry or probe other accounts.
+2. **Check for a wider pattern** — query Wazuh for any other accounts the same source IP touched, to rule out a wider spray rather than a single-account attempt.
+3. **Confirm with the account owner** before unlocking Bob, since lockout alone doesn't confirm the password wasn't eventually guessed.
+4. **Escalate or close the alert** per whatever runbook/playbook exists, with this investigation as supporting evidence.
+
+
