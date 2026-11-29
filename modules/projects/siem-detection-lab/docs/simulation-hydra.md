@@ -139,7 +139,7 @@ hydra -l bob -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
 
 <img width="1372" height="792" alt="image" src="https://github.com/user-attachments/assets/75179b34-dbc7-47b5-8151-85ded7f626e5" />
 
-> **Note on Hydra's output:** Hydra reported connection errors and `0 valid password found`, and its RDP module is marked experimental, so at first glance it looks like the attack never landed. But Windows logged 5 real failed logon events in that same window, and Bob's account ended up locked. The lockout only happens after real authentication attempts reach the domain controller, so the attempts were genuinely processed by Windows even though Hydra's own client-side view didn't reflect it cleanly. This gap between what the attacker tool reports and what actually happened on the target is worth knowing about going into the investigation below.
+> **Note on Hydra's output:** Hydra reported connection errors and `0 valid password found`, and its RDP module is marked experimental, so at first glance it looks like the attack never landed. But Windows logged 5 real failed logon events in that same window, and Bob's account ended up locked. The lockout only happens after real authentication attempts reach the domain controller, so the attempts were genuinely processed by Windows even though Hydra's own client-side view didn't reflect it cleanly.
 
 ---
 
@@ -165,14 +165,14 @@ The five Event ID 4625 entries behind the correlation all point at the same acto
 - **Target account:** `bob`, domain `lab.local`
 - **Source IP:** `172.16.10.10` (Kali)
 - **Logon type:** `3` (network logon), package `NTLM`
-- **Timing:** all five failures landed within about 2.6 seconds (`15:28:55.785` → `15:28:58.374`), well inside the 60-second window
+- **Timing:** all five failures landed within about 2.6 seconds, well inside the 60-second window
 
 
 #### Pivot 2: the network layer
 
 Two Suricata signatures fired, and they're telling different stories:
 
-- **`ET INFO RDP - Response To External Host` (SID 2001330)** fired 55 times. Its own rule logic (`target:src_ip`, response flowing `to_client`) shows this is just PC1's RDP service replying to an external host — a normal side effect of the port forward being hit, not a detection of the brute force itself. It's useful as volume context, not as a finding on its own.
+- **`ET INFO RDP - Response To External Host` (SID 2001330)** fired 55 times. Its own rule logic (`target:src_ip`, response flowing `to_client`) shows this is just PC1's RDP service replying to an external host — a normal side effect of the port forward being hit, not a detection of the brute force itself.
 
   <img width="1732" height="97" alt="image" src="https://github.com/user-attachments/assets/d4c51aaa-a0b1-48e6-b9b8-18fcf941a46f" />
 
@@ -180,7 +180,7 @@ Two Suricata signatures fired, and they're telling different stories:
   alert tcp $HOME_NET 3389 -> $EXTERNAL_NET any (msg:"ET INFO RDP - Response To External Host"; flow:established,to_client; content:"|03|"; offset:0; depth:1; content:"|D0|"; offset:5; depth:1; classtype:misc-activity; sid:2001330; rev:10; metadata:attack_target Client_and_Server, created_at 2010_07_30, deployment Perimeter, performance_impact Significant, confidence Medium, signature_severity Informational, updated_at 2023_04_25, reviewed_at 2024_05_02; target:src_ip;)
   ```
 
-- **`ET SCAN Behavioral Unusually fast Terminal Server Traffic` (SID 2001972)** fired once, at `15:29:00.855`. This one tripped its own threshold (20 SYN packets from one source within 360 seconds), which is a genuine behavioral detection of brute-force-style connection activity. It confirms the attack at the network layer, independently of the Wazuh host-based alert.
+- **`ET SCAN Behavioral Unusually fast Terminal Server Traffic` (SID 2001972)** fired once, at `15:29:00.855`. This one tripped its own threshold (20 SYN packets from one source within 360 seconds), which is a genuine behavioral detection of brute-force-style connection activity. It confirms the attack at the network layer.
 
   <img width="1733" height="125" alt="image" src="https://github.com/user-attachments/assets/5ad55a1f-81f7-4366-a28e-39d173134e22" />
 
@@ -208,7 +208,7 @@ Checking Active Directory after the fact: Bob's account was locked out. The lock
 | `15:28:58.098` | PC1 / Event 4625 | Failed logon #4 |
 | `15:28:58.374` | PC1 / Event 4625 | Failed logon #5 — satisfies rule 100100's frequency condition |
 | `15:28:59.136` | Wazuh | **Rule 100100 fires:** possible brute-force attack detected |
-| `15:29:00.855` | pfSense / Suricata | Behavioral scan threshold fires (SID 2001972), ~1.7s after the host-based alert |
+| `15:29:00.855` | pfSense / Suricata | Behavioral scan threshold fires (SID 2001972) |
 | `15:29:02` | Kali / Hydra | Hydra exits: `0 of 1 target completed, 0 valid password found` |
 | *(post-attack)* | Active Directory | `bob` found locked out — automated containment confirmed |
 
