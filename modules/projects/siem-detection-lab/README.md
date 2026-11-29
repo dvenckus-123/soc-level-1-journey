@@ -178,6 +178,8 @@ sudo ssh -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1
 sudo ssh -o KexAlgorithms=ecdh-sha2-nistp256 -i /root/.ssh/id_rsa wazuh-ar@192.168.10.1
 • The Fix: Adding -o KexAlgorithms=ecdh-sha2-nistp256 forced SSH to skip the blocked c25519 method and use ecdh-sha2-nistp256 instead. Because that method is FIPS-approved, the tunnel succeeded and your RSA key logged you in.
 
+<img width="1403" height="50" alt="image" src="https://github.com/user-attachments/assets/5c78d8f0-5011-458e-b323-43b4a96d936c" />
+
 4. Why the /root/.ssh/config Step is Crucial
 
 • When Wazuh runs automated tasks in the background (like blocking an IP on pfSense), it runs a basic ssh command without your manual -o fix, which would make it fail again.
