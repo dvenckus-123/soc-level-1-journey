@@ -155,6 +155,9 @@ This is the correlation rule built in section 12. It fired once rule `60122` ("L
 
 <img width="1625" height="346" alt="image" src="https://github.com/user-attachments/assets/282f2493-e6d6-45d1-a19e-d4f64304f129" />
 
+<img width="2523" height="831" alt="image" src="https://github.com/user-attachments/assets/1cedc1de-1822-412b-b71c-c0da3479336a" />
+
+
 #### Pivot 1: the individual logon failures
 
 The five Event ID 4625 entries behind the correlation all point at the same actor and method:
@@ -165,6 +168,9 @@ The five Event ID 4625 entries behind the correlation all point at the same acto
 - **Timing:** all five failures landed within about 2.6 seconds (`15:28:55.785` → `15:28:58.374`), well inside the 60-second window
 
 <img width="2523" height="912" alt="image" src="https://github.com/user-attachments/assets/f4284e06-a108-4da5-b50f-b78cce345e3b" />
+<img width="2520" height="830" alt="image" src="https://github.com/user-attachments/assets/61e0023d-33d4-4bf2-9b77-fcb7f330f017" />
+<img width="2523" height="831" alt="image" src="https://github.com/user-attachments/assets/1cedc1de-1822-412b-b71c-c0da3479336a" />
+<img width="2520" height="826" alt="image" src="https://github.com/user-attachments/assets/be96aee4-7499-4928-a203-f203a8e8908c" />
 
 > 📸 **TRIM:** you have four near-identical screenshots of the Wazuh alerts page. Keep the clearest one or two (e.g. this one plus the one with 100100 highlighted) and drop the rest, unless each shows something different worth calling out.
 
