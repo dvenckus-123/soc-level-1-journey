@@ -98,6 +98,7 @@ See [Simulation: Malware Infection](docs/simulation-malware.md) for more details
 **Summary**:
 - EICAR file
 - testmyids?
+- Automated hash lookups and enrichment via threat intelligence feeds are standard SOC analyst workflows for triaging suspicious file drops.
 
 ## Detection Results
 See [Detection Results](docs/detection-results-malware.md) for more details. 
