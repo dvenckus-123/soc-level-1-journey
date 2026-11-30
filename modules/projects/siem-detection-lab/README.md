@@ -111,7 +111,7 @@ See [Detection Results](docs/detection-results-malware.md) for more details.
 See x for more details. [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html)
 
 **Summary**:
-- 
+- x
 
 
 ## Detection Results
