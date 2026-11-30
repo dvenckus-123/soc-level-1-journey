@@ -427,7 +427,7 @@ Restart the agent, then create, edit and delete a text file in that folder. Unde
 
 ## 9. VirusTotal Integration
 
-[VirusTotal](https://www.virustotal.com) (owned by Google) checks files, URLs, domains and IPs against 70+ antivirus engines and scanners. Integrating it with Wazuh enriches FIM alerts with reputation data automatically, which speeds up triage.
+[VirusTotal](https://www.virustotal.com) (owned by Google) checks files, URLs, domains and IPs against 70+ antivirus engines and scanners. Integrating it with Wazuh enriches FIM alerts with reputation data automatically, which speeds up triage. Official [documentation](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html)
 
 > Anything uploaded to VirusTotal is public. Don't submit sensitive files.
 
