@@ -92,7 +92,7 @@ See [Detection Results](docs/detection-results-hydra.md) for more details.
 
 
 ## Simulation #2: Malware Infection
-See [Simulation: Malware Infection](docs/malware-infection.md) for more details. 
+See [Simulation: Malware Infection](docs/simulation-malware.md) for more details. 
 
 **Summary**:
 - EICAR file
