@@ -102,9 +102,8 @@ See [Simulation: Malware Infection](docs/malware-infection.md) for more details.
 See [Detection Results](docs/detection-results-malware.md) for more details. 
 
 **Summary**:
-- Screenshots/investigations.
-- include mitre tactic and techniques somewhere here
-- alert, pivot, timeline, and conclusion - represents the core chronological stages of investigating a potential security threat.
+- Wazuh deletes files automatically that are flagged malicious by VirusTotal. Automated defence chain.
+- alert, pivot, timeline, and conclusion (include mitre tactic and techniques somewhere here)
 
 ## Lessons Learned
 See [Lessons Learned](docs/lessons-learned.md) for more details.
