@@ -79,6 +79,7 @@ See [Simulation: Hydra Brute Force](docs/simulation-hydra.md) for more details.
 
 **Summary**:
 - Command & target.
+-  Authentication failures, password spraying, and credential stuffing against SSH, RDP, and web portals are the most frequent alerts an L1/L2 analyst investigates.
 
 
 ## Detection Results
@@ -104,6 +105,21 @@ See [Detection Results](docs/detection-results-malware.md) for more details.
 **Summary**:
 - Wazuh deletes files automatically that are flagged malicious by VirusTotal. Automated defence chain.
 - alert, pivot, timeline, and conclusion (include mitre tactic and techniques somewhere here)
+
+
+## Simulation #3: Execution of malicious commands?
+See x for more details. [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html)
+
+**Summary**:
+- 
+
+
+## Detection Results
+See x for more details. 
+
+**Summary**:
+- 
+
 
 ## Lessons Learned
 See [Lessons Learned](docs/lessons-learned.md) for more details.
