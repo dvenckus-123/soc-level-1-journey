@@ -408,7 +408,7 @@ The alert is visible at every layer: Suricata, the pfSense system log, and Wazuh
 
 ## 8. File Integrity Monitoring (FIM)
 
-FIM tracks file and directory changes in real time and alerts on suspicious activity.
+FIM tracks file and directory changes in real time and alerts on suspicious activity. Wazuh's documentation [here](https://documentation.wazuh.com/current/proof-of-concept-guide/poc-file-integrity-monitoring.html)
 
 On the Windows 11 agent, edit `ossec.conf` and add this inside the `<syscheck>` block:
 
