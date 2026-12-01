@@ -38,7 +38,7 @@ Documenting the initial detection and baseline facts.
 
 **pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
 * Fired once
-* Emerging Threats IDS rule
+* Emerging Threats IDS rule (emerging-scan.rules, SID 2001972)
 * Flags rapid inbound TCP connection attempts to port 3389 (RDP).
 * Threshold metrics: Fires when a single source IP sends 20 SYN packets within 360 seconds
 * Rule ID 100500
@@ -47,7 +47,7 @@ Documenting the initial detection and baseline facts.
 
 **pfSense Suricata Alert: ET INFO RDP - Response To External Host**
 * Fired 52 times
-* Emerging Threats IDS rule
+* Emerging Threats IDS rule (emerging-info.rules, SID 2001330)
 * Flags when internal host responds to an external IP address on port 3389
 * Threshold metrics:
 * Wazuh Severity level: 7
