@@ -34,11 +34,7 @@ Alert > pivot > timeline > conclusion.
 
 Documenting the initial detection and baseline facts.
 
-<br>
-
-**Alert metadata**
-
-58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
+58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30). Alert metadata:
 
 <br>
 
