@@ -32,12 +32,15 @@ Alert > pivot > timeline > conclusion.
 
 Documenting the initial detection and baseline facts.
 
+**Alert metadata**
+
 58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
 
 **pfSense Suricata Alert: ET INFO RDP - Response To External Host**
 * Fired 52 times
 * Emerging Threats IDS rule
 * Flags when internal host responds to an external IP address on port 3389
+* Threshold metrics:
 * Wazuh Severity level: 7
 * Rule ID 100500
 * Data source: Suricata IDS
@@ -45,13 +48,15 @@ Documenting the initial detection and baseline facts.
 **Logon Failure - Unknown user or bad password**
 * Fired 4 times
 * Failed login attempt (Windows event ID 4625)
+* Threshold metrics: Fires when an incorrect username or password is entered
 * Wazuh Severity level: 5
 * Rule ID 60122 
 * Data source: Windows security logs (Wazuh agent)
 
 **Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds**
 * Fired once
-* Custom correlation rule built in section 12. Fire's when ID 4625 is logged 5 times within 60 seconds
+* Custom correlation rule built in section 12.
+* Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds
 * Wazuh Severity level: 10
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
@@ -59,9 +64,19 @@ Documenting the initial detection and baseline facts.
 **pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
 * Fired once
 * Emerging Threats IDS rule
-* Flags rapid inbound TCP connection attempts to port 3389 (RDP). Fires when a single source IP sends 20 SYN packets within 360 seconds
+* Flags rapid inbound TCP connection attempts to port 3389 (RDP).
+* Threshold metrics: Fires when a single source IP sends 20 SYN packets within 360 seconds
+* Rule ID 100500
 * Wazuh Severity level: 7
 * Data source: Suricata IDS
+
+**Initial indicators**
+
+Source IP: 172.16.10.10
+Destination host: PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)
+Targeted username(s): bob
+Protocol/port: RDP/3389
+
 
 
 
