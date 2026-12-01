@@ -32,6 +32,27 @@ Alert > pivot > timeline > conclusion.
 
 documenting the initial detection and baseline facts.
 
+alerts fired in SIEM (all within approximately 2sec 15:28 - 15:30):
+
+pfSense Suricata Alert: ET INFO RDP - Response To External Host - Fired 52 times. (Emerging Threats IDS rule. PC1's RDP client port 3389 replying to an external host)
+
+Logon Failure - Unknown user or bad password - Fired 4 times. (Failed login attempt. Windows event ID 4625. Comes from security logs)
+
+Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds - Fired once. (Custom correlation rule built in section 12. Fire's when ID 4625 is logged 5 times within 60 seconds) 
+
+pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound) - Fired once. (Emerging Threats IDS rule. Flags rapid inbound TCP connection attempts to port 3389 (RDP). Fires when a single source IP sends 20 SYN packets within 360 seconds)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
