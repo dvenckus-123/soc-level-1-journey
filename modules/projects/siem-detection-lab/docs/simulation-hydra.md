@@ -30,14 +30,14 @@ Alert > pivot > timeline > conclusion.
 
 #### Alert (The Trigger)
 
-documenting the initial detection and baseline facts.
+Documenting the initial detection and baseline facts.
 
-Alerts fired in SIEM (All within approximately 2sec, 15:28 - 15:30):
+58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
 
 **pfSense Suricata Alert: ET INFO RDP - Response To External Host**
 * Fired 52 times
-* PC1's RDP client port 3389 replying to an external host
 * Emerging Threats IDS rule
+* Flags when internal host responds to an external IP address on port 3389
 * Wazuh Severity level: 7
 * Rule ID 100500
 * Data source: Suricata IDS
@@ -56,7 +56,12 @@ Alerts fired in SIEM (All within approximately 2sec, 15:28 - 15:30):
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
 
-pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound) - Fired once. (Emerging Threats IDS rule. Flags rapid inbound TCP connection attempts to port 3389 (RDP). Fires when a single source IP sends 20 SYN packets within 360 seconds)
+**pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
+* Fired once
+* Emerging Threats IDS rule
+* Flags rapid inbound TCP connection attempts to port 3389 (RDP). Fires when a single source IP sends 20 SYN packets within 360 seconds
+* Wazuh Severity level: 7
+* Data source: Suricata IDS
 
 
 
