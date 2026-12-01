@@ -98,8 +98,7 @@ See [Simulation: Malware Infection](docs/simulation-malware.md) for more details
 - testmyids?
 - Automated hash lookups and enrichment via threat intelligence feeds are standard SOC analyst workflows for triaging suspicious file drops.
 
-## Detection Results
-See [Detection Results](docs/detection-results-malware.md) for more details. 
+### Detection Results
 
 **Summary**:
 - Wazuh deletes files automatically that are flagged malicious by VirusTotal. Automated defence chain.
@@ -112,9 +111,7 @@ See x for more details. [Monitoring execution of malicious commands](https://doc
 **Summary**:
 - x
 
-
-## Detection Results
-See x for more details. 
+### Detection Results
 
 **Summary**:
 - dsf
