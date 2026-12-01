@@ -81,9 +81,7 @@ See [Simulation: Hydra Brute Force](docs/simulation-hydra.md) for more details.
 - Command & target.
 -  Authentication failures, password spraying, and credential stuffing against SSH, RDP, and web portals are the most frequent alerts an L1/L2 analyst investigates.
 
-
-## Detection Results
-See [Detection Results](docs/detection-results-hydra.md) for more details. 
+### Detection Results
 
 **Summary**:
 - Screenshots/investigations.
