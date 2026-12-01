@@ -36,7 +36,7 @@ Documenting the initial detection and baseline facts.
 
 58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
 
-**pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
+**Rule: pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
 * Fired once
 * Emerging Threats IDS rule (emerging-scan.rules, SID 2001972)
 * Flags rapid inbound TCP connection attempts to port 3389 (RDP).
@@ -45,7 +45,7 @@ Documenting the initial detection and baseline facts.
 * Wazuh Severity level: 7
 * Data source: Suricata IDS
 
-**pfSense Suricata Alert: ET INFO RDP - Response To External Host**
+**Rule: pfSense Suricata Alert: ET INFO RDP - Response To External Host**
 * Fired 52 times
 * Emerging Threats IDS rule (emerging-info.rules, SID 2001330)
 * Flags when internal host responds to an external IP address on port 3389
@@ -54,7 +54,7 @@ Documenting the initial detection and baseline facts.
 * Rule ID 100500
 * Data source: Suricata IDS
 
-**Logon Failure - Unknown user or bad password**
+**Rule: Logon Failure - Unknown user or bad password**
 * Fired 4 times
 * Failed login attempt (Windows event ID 4625)
 * Threshold metrics: Fires when an incorrect username or password is entered
@@ -62,14 +62,13 @@ Documenting the initial detection and baseline facts.
 * Rule ID 60122 
 * Data source: Windows security logs (Wazuh agent)
 
-**Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds**
+**Rule: Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds**
 * Fired once
 * Custom correlation rule built in section 12.
 * Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds
 * Wazuh Severity level: 10
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
-
 
 
 **Initial indicators**
@@ -80,7 +79,9 @@ Documenting the initial detection and baseline facts.
 * **Protocol/port:** RDP/3389  
 
 
+#### Pivot (Expnding the Scope)
 
+Using alert artifacts to query the logs for what else happened before, during and after.
 
 
 
