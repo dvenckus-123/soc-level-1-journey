@@ -76,7 +76,7 @@ Documenting the initial detection and baseline facts.
 
 **Source IP:** 172.16.10.10  
 **Destination host:** PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)  
-**Targeted username(s):** bob 
+**Targeted username(s):** bob  
 **Protocol/port:** RDP/3389  
 
 
