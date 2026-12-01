@@ -81,16 +81,22 @@ Documenting the initial detection and baseline facts.
 <br>
 
 **Initial indicators**
-
 * **Source IP:** 172.16.10.10  
 * **Destination host:** PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)  
 * **Targeted username(s):** bob  
 * **Protocol/port:** RDP/3389  
 
+<br>
 
 #### Pivot (Expnding the Scope)
-
 Using alert artifacts to query the logs for what else happened before, during and after.
+<br>
+* **Pivot on source IP:** 
+* **Pivot on target account(s):** 
+* **Pivot on destination host:** 
+* **Success validation:** 
+* **Post-exploitation check:** 
+* **Threat intel enrichment:** 
 
 
 
