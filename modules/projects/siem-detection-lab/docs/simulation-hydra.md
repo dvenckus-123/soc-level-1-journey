@@ -45,7 +45,7 @@ Documenting the initial detection and baseline facts.
 * Wazuh Severity level: 7
 * Data source: Suricata IDS
 
-
+<br>
 
 **Rule: pfSense Suricata Alert: ET INFO RDP - Response To External Host**
 * Fired 52 times
@@ -56,6 +56,7 @@ Documenting the initial detection and baseline facts.
 * Rule ID 100500
 * Data source: Suricata IDS
 
+<br>
 
 **Rule: Logon Failure - Unknown user or bad password**
 * Fired 4 times
@@ -65,6 +66,7 @@ Documenting the initial detection and baseline facts.
 * Rule ID 60122 
 * Data source: Windows security logs (Wazuh agent)
 
+<br>
 
 **Rule: Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds**
 * Fired once
@@ -74,6 +76,7 @@ Documenting the initial detection and baseline facts.
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
 
+<br>
 
 **Initial indicators**
 
