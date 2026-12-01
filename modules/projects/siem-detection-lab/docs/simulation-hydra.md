@@ -40,6 +40,8 @@ Documenting the initial detection and baseline facts.
 
 58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
 
+<br>
+
 **Rule: pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
 * Fired once
 * Emerging Threats IDS rule (emerging-scan.rules, SID 2001972)
