@@ -26,11 +26,14 @@ hydra -l bob -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
 
 Alert > pivot > timeline > conclusion.
 * commonly used way to structure a SOC investigation, taking you from a raw detection to a defensible incident report.
-* it helps to prove whether the attack succeeded, find every affected asset, evaluate how well your detections performed. 
+* it helps to prove whether the attack succeeded, find every affected asset, evaluate how well your detections performed.
+
+<br>
 
 #### Alert (The Trigger)
 
 Documenting the initial detection and baseline facts.
+
 <br>
 
 **Alert metadata**
