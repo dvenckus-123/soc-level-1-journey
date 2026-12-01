@@ -36,6 +36,15 @@ Documenting the initial detection and baseline facts.
 
 58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
 
+**pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
+* Fired once
+* Emerging Threats IDS rule
+* Flags rapid inbound TCP connection attempts to port 3389 (RDP).
+* Threshold metrics: Fires when a single source IP sends 20 SYN packets within 360 seconds
+* Rule ID 100500
+* Wazuh Severity level: 7
+* Data source: Suricata IDS
+
 **pfSense Suricata Alert: ET INFO RDP - Response To External Host**
 * Fired 52 times
 * Emerging Threats IDS rule
@@ -61,14 +70,7 @@ Documenting the initial detection and baseline facts.
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
 
-**pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
-* Fired once
-* Emerging Threats IDS rule
-* Flags rapid inbound TCP connection attempts to port 3389 (RDP).
-* Threshold metrics: Fires when a single source IP sends 20 SYN packets within 360 seconds
-* Rule ID 100500
-* Wazuh Severity level: 7
-* Data source: Suricata IDS
+
 
 **Initial indicators**
 
