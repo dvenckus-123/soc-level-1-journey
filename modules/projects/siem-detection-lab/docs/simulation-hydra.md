@@ -30,11 +30,12 @@ Alert > pivot > timeline > conclusion.
 
 #### Alert (The Trigger)
 
-  Documenting the initial detection and baseline facts.
+Documenting the initial detection and baseline facts.
+<br>
 
 **Alert metadata**
 
-  58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
+58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30):
 
 **Rule: pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
 * Fired once
