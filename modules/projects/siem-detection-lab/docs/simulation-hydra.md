@@ -93,10 +93,11 @@ Using alert artifacts to query the logs for what else happened before, during an
 <br>
 * **Pivot on source IP:** 5 login attempts on account bob @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP 172.16.10.10. Single account being hit suggests a brute force. 
 * **Pivot on target account(s):** Focusing on victim account bob, the data suggests there were:
-  * no login attempts (4625) from other IP addresses (distributed attack).
+  * No login attempts (4625) from other IP addresses (distributed attack).
   * No successful logins (4624).
-  * No 
-* **Pivot on destination host:** 
+  * No account lockout (4740) events on endpoint. Event 4740 visible on Domain Controller DC1 @ 13:29 (Not monitored in Wazuh).
+* **Pivot on destination host:** Focusing on machine PC1.lab.local, the data suggests:
+   * ..te
 * **Success validation:** 
 * **Post-exploitation check:** 
 * **Threat intel enrichment:** 
