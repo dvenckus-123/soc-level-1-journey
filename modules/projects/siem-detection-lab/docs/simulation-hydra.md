@@ -30,7 +30,7 @@ Alert > pivot > timeline > conclusion.
 
 <br>
 
-#### Alert (The Trigger)
+#### 1. Alert (The Trigger)
 
 Documenting the initial detection and baseline facts.
 
@@ -88,7 +88,7 @@ Documenting the initial detection and baseline facts.
 
 <br>
 
-#### Pivot (Expnding the Scope)
+#### 2. Pivot (Expending the Scope)
 Using alert artifacts to query the logs for what else happened before, during and after.
 <br>
 * **Pivot on source IP:** 5 login attempts on account bob @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP 172.16.10.10. Single account being hit suggests a brute force. 
@@ -97,12 +97,12 @@ Using alert artifacts to query the logs for what else happened before, during an
   * No successful logins (4624).
   * No account lockout (4740) events on endpoint. Event 4740 visible on Domain Controller DC1 @ 13:29 (Not monitored in Wazuh).
 * **Pivot on destination host:** Focusing on machine PC1.lab.local, the data suggests:
-   * ..te
-* **Success validation:** 
-* **Post-exploitation check:** 
-* **Threat intel enrichment:** 
+   * 5 login failures from same offending IP 172.16.10.10.
+* **Success validation:** N/A. Failures only. Attack locked by reaching the threshold
+* **Post-exploitation check:** N/A
+* **Threat intel enrichment:** N/A. Private IPs cant be enriched. Asset inventory checks confirm IP 172.16.10.10 belongs to red team range.
 
-
+#### 3. Timeline (Chronological Reconstruction)
 
 
 
