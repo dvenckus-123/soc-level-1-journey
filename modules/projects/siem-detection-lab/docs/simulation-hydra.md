@@ -53,10 +53,12 @@ Documenting the initial detection and baseline facts.
 * Fired 54 times
 * Emerging Threats IDS rule (emerging-info.rules, SID 2001330)
 * Flags when internal host responds to an external IP address on port 3389
-* Threshold metrics:
+* Threshold metrics: Fires every time the internal host responds
 * Wazuh Severity level: 7
 * Rule ID 100500
 * Data source: Suricata IDS
+
+The first Suricata alert shows the incoming flood of connections attempts (indicator of scanning or brute-force). The second Suricata alert confirms the server is answering back, proving port 3389 is open and reachable to the attacker. 
 
 <br>
 
@@ -85,6 +87,8 @@ Documenting the initial detection and baseline facts.
 * **Destination host:** PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)  
 * **Targeted username(s):** bob  
 * **Protocol/port:** RDP/3389  
+
+
 
 <br>
 
