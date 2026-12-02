@@ -38,7 +38,7 @@ Documenting the initial detection and baseline facts.
 
 <br>
 
-**Rule: pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)**
+**"pfSense Suricata Alert: ET SCAN Behavioral Unusually fast Terminal Server Traffic Potential Scan or Infection (Inbound)"**
 * Fired once
 * Emerging Threats IDS rule (emerging-scan.rules, SID 2001972)
 * Flags rapid inbound TCP connection attempts to port 3389 (RDP).
@@ -49,7 +49,7 @@ Documenting the initial detection and baseline facts.
 
 <br>
 
-**Rule: pfSense Suricata Alert: ET INFO RDP - Response To External Host**
+**"pfSense Suricata Alert: ET INFO RDP - Response To External Host"**
 * Fired 54 times
 * Emerging Threats IDS rule (emerging-info.rules, SID 2001330)
 * Flags when internal host responds to an external IP address on port 3389
@@ -62,7 +62,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 
 <br>
 
-**Rule: Logon Failure - Unknown user or bad password**
+**"Logon Failure - Unknown user or bad password"**
 * Fired 4 times
 * Failed login attempt (Windows event ID 4625)
 * Threshold metrics: Fires when an incorrect username or password is entered
@@ -72,7 +72,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 
 <br>
 
-**Rule: Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds**
+**"Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds"**
 * Fired once
 * Custom correlation rule built in section 12.
 * Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds
