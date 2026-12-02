@@ -34,7 +34,7 @@ Alert > pivot > timeline > conclusion.
 
 Documenting the initial detection and baseline facts.
 
-58 Alerts fired in Wazuh SIEM on November 26 @ 15:28 (All within approximately 2sec, 15:28 - 15:30). Alert metadata:
+60 Alerts fired in Wazuh SIEM on November 26 @ 15:28 (All within approximately 2sec, 15:28 - 15:30). Alert metadata:
 
 <br>
 
@@ -50,7 +50,7 @@ Documenting the initial detection and baseline facts.
 <br>
 
 **Rule: pfSense Suricata Alert: ET INFO RDP - Response To External Host**
-* Fired 52 times
+* Fired 54 times
 * Emerging Threats IDS rule (emerging-info.rules, SID 2001330)
 * Flags when internal host responds to an external IP address on port 3389
 * Threshold metrics:
