@@ -109,12 +109,13 @@ Using alert artifacts to query the logs for what else happened before, during an
 #### 3. Timeline (Chronological Reconstruction)
 
 **Initial probe:**
-Nov 26, 2026 @ 15:28:55.831
-First timestamp the source IP 172.16.10.10 appears. Suricata IDS flags internal host PC1.lab.local 192.168.10.20 is responding to the attacker on RDP port 3389.
+* Nov 26, 2026 @ 15:28:55.831  
+* Suricata IDS flags internal host PC1.lab.local 192.168.10.20 is responding to the attacker on RDP port 3389. 
+* First timestamp the source IP 172.16.10.10 appears. No earlier activity found. 
 
 **Attack start and peak:**
-Nov 26, 2026 @ 15:28:56.811
-First login attempt to account bob failed.
+* Nov 26, 2026 @ 15:28:56.811
+* First login attempt to account bob failed.
 
 Nov 26, 2026 @ 15:28:59.136
 The 5th and final login attempt to account bob failed. Custom correlation rule is triggered on the 5th attempt, flagging possible-brute force attack.
