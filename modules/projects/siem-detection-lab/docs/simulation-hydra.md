@@ -34,7 +34,7 @@ Alert > pivot > timeline > conclusion.
 
 Documenting the initial detection and baseline facts.
 
-58 Alerts fired in Wazuh SIEM (All within approximately 2sec, 15:28 - 15:30). Alert metadata:
+58 Alerts fired in Wazuh SIEM on November 26 @ 15:28 (All within approximately 2sec, 15:28 - 15:30). Alert metadata:
 
 <br>
 
@@ -91,8 +91,11 @@ Documenting the initial detection and baseline facts.
 #### Pivot (Expnding the Scope)
 Using alert artifacts to query the logs for what else happened before, during and after.
 <br>
-* **Pivot on source IP:** No other hosts/accounts were touched by offending IP 172.16.10.10. Single account being hit suggests a brute force. 
-* **Pivot on target account(s):** Focusing on victim account bob, the data suggests there were no logon failures (Event ID 4625) from other IP addresses (distributed attack). No successful logins (Event ID 4624) either.  
+* **Pivot on source IP:** 5 login attempts on account bob @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP 172.16.10.10. Single account being hit suggests a brute force. 
+* **Pivot on target account(s):** Focusing on victim account bob, the data suggests there were:
+*    no login attempts (4625) from other IP addresses (distributed attack).
+*    No successful logins (4624).
+*    No 
 * **Pivot on destination host:** 
 * **Success validation:** 
 * **Post-exploitation check:** 
