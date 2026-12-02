@@ -99,7 +99,7 @@ Using alert artifacts to query the logs for what else happened before, during an
 * **Pivot on target account(s):** Focusing on victim account bob, the data suggests there were:
   * No login attempts (4625) from other IP addresses (distributed attack).
   * No successful logins (4624).
-  * No account lockout (4740) events on endpoint. Event 4740 confirmed on Domain Controller DC1 @ 13:29 (Not monitored in Wazuh).
+  * No account lockout (4740) events on endpoint. Event 4740 confirmed on Domain Controller DC1 @ 13:29 (DC1 not monitored in Wazuh).
 * **Pivot on destination host:** Focusing on machine PC1.lab.local, the data suggests:
    * 5 login failures from same offending IP 172.16.10.10.
 * **Success validation:** N/A. Failures only. Attack locked by reaching the threshold
