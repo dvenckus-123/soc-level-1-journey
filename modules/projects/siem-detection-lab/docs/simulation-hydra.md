@@ -137,6 +137,22 @@ All times are Nov 26, 2026, in UTC.
   * T1021.001 (Remote Services: Remote Desktop Protocol)
   * T1046 (Network Service Discovery) - Suricata IDS scan alert.
 * **Detection assessment:**
+
+| Activity | Detected? | By what |
+| :--- | :--- | :--- |
+| RDP connection flood | Yes | Suricata SID 2001972 |
+| Open RDP port responding | Yes | Suricata SID 2001330 (54 alerts, noisy) |
+| Failed logons | Yes | Wazuh rule 60122 (4 alerts) |
+| Brute-force pattern | Yes | Custom rule 100100 (severity 10) |
+| Account lockout | No | DC1 is not monitored in Wazuh |
+
+<br>
+
+**Gaps: **
+ 1. DC1 is not monitored in Wazuh, so the lockout (4740) was not seen in Wazuh SIEM.
+ 2. Suricata IDS SID 2001330 produced 54 alerts for one event, which is noisy.
+ 3. No alert combines network scan and logon failures into one incident. 
+
 * **Containment and remediation:**
   * **Immediate:**
   * **Long-term:**
