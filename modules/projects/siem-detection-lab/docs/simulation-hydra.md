@@ -30,7 +30,7 @@ Alert > pivot > timeline > conclusion.
 
 <br>
 
-#### 1. Alert (The Trigger)
+#### <u>1. Alert (The Trigger)</u>
 
 Documenting the initial detection and baseline facts.
 
