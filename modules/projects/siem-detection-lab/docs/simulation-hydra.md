@@ -131,8 +131,8 @@ All times are Nov 26, 2026, in UTC.
 
 #### 4. Conclusion (Assessment & Remediation)
 
-* **Verdict:**
-* **Root cause and impact:**
+* **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted/Blocked. 5 failed logons (4625), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
+* **Root cause and impact:** RDP (3389) port on PC1 was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. 
 * **ATT&CK mapping:**
 * **Detection assessment:**
 * **Containment and remediation:**
