@@ -170,7 +170,7 @@ If this wasn't a simulation by the red team:
 * **Response metrics:**
 
 * Time to detect: About 2.3 sec. (first 4625 logon failure to rule 100100 possible brute-force)
-* Time to contain:
+* Time to contain: Less than 1 sec. (rule 100100 possible brute-force to 4740 lockout on DC1)
 
 
 
