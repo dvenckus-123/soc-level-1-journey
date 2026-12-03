@@ -34,7 +34,7 @@ Alert > pivot > timeline > conclusion.
 
 Documenting the initial detection and baseline facts.
 
-60 Alerts fired in Wazuh SIEM on November 26 @ 15:28 (All within approximately 2sec, 15:28 - 15:30). Alert metadata:
+60 Alerts fired in Wazuh SIEM on November 26 between 15:28 and 15:31, with all 5 logon failures within about 2.3 seconds. Alert metadata:
 
 <br>
 
@@ -75,7 +75,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 **"Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds"**
 * Fired once
 * Custom correlation rule built in section 12.
-* Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds
+* Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds (4× rule 60122 + the 5th triggering rule 100100)
 * Wazuh Severity level: 10
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
