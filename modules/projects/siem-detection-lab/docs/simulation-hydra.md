@@ -109,9 +109,11 @@ Using alert artifacts to query the logs for what else happened before, during an
 #### 3. Timeline (Chronological Reconstruction)
 
 **Initial probe:**
-* Nov 26, 2026 @ 15:28:55.831  
+* Nov 26, 2026 @ 15:28:55.831:  
 * Suricata IDS flags internal host PC1.lab.local 192.168.10.20 is responding to the attacker on RDP port 3389. 
 * First timestamp the source IP 172.16.10.10 appears. No earlier activity found. 
+
+The first Suricata alert shows the incoming flood of connections attempts (indicator of scanning or brute-force). The second Suricata alert confirms the server is answering back, proving port 3389 is open and reachable to the attacker. 
 
 **Attack start and peak:**
 * Nov 26, 2026 @ 15:28:56.811
@@ -122,6 +124,7 @@ The 5th and final login attempt to account bob failed. Custom correlation rule i
 
 **Attack end/containment:**
 15:28:59 - Lockout event 4740 confirmed on DC1. 
+No successful authentication from this IP found across all pivoted sources.
 
 
 
