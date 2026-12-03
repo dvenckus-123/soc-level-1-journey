@@ -126,14 +126,16 @@ All times are Nov 26, 2026, in UTC.
 
 **Result:** 5 failed logons, 0 successful logons (no 4624), no post-exploitation. Attack blocked by account lockout. Source IP confirmed as the red team range via asset inventory.
 
-
-
+<br>
 
 #### 4. Conclusion (Assessment & Remediation)
 
 * **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted/Blocked. 5 failed logons (4625), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
-* **Root cause and impact:** RDP (3389) port on PC1 was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. 
+* **Root cause and impact:** RDP (3389) port on PC1 was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. NAT port-forward rule on pfSense WAN interface allowed it. No impact, only account `bob` was targeted. Only `PC1` was involved. No other hosts or accounts were touched. The lockout threshold worked as a control.  
 * **ATT&CK mapping:**
+  * T1110.001 (Brute Force: Password Guessing)
+  * T1021.001 (Remote Services: Remote Desktop Protocol)
+  * T1046 (Network Service Discovery) - Suricata IDS scan alert.
 * **Detection assessment:**
 * **Containment and remediation:**
   * **Immediate:**
