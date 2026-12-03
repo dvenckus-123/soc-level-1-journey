@@ -108,9 +108,7 @@ Using alert artifacts to query the logs for what else happened before, during an
 
 #### 3. Timeline (Chronological Reconstruction)
 
-#### 3. Timeline (Chronological Reconstruction)
-
-All times are Nov 26, 2026. *(State the time zone, ideally UTC.)*
+All times are Nov 26, 2026, in UTC.
 
 | Time | Event | Source | Significance |
 |---|---|---|---|
