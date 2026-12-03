@@ -1,6 +1,6 @@
-## Attack Simulation: RDP Brute Force Against Bob
+## Attack Simulation: RDP Brute Force Against `bob`
 
-**Goal:** run a real brute-force attempt against the domain account bob from Kali, then investigate it the way an analyst would: alert, pivot, timeline, conclusion.
+**Goal:** run a real brute-force attempt against the domain account `bob` from Kali, then investigate it the way an analyst would: alert, pivot, timeline, conclusion.
 
 ### Setup
 
@@ -13,12 +13,12 @@ head -n 100 /usr/share/wordlists/rockyou.txt > /home/kali/password_list_100.txt
 Attack command, run from Kali against the pfSense WAN IP (the RDP port forward from section 11):
 
 ```bash
-hydra -l bob -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
+hydra -l `bob` -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
 ```
 
 <img width="1372" height="792" alt="image" src="https://github.com/user-attachments/assets/75179b34-dbc7-47b5-8151-85ded7f626e5" />
 
-> **Note on Hydra's output:** Hydra reported connection errors and `0 valid password found`, and its RDP module is marked experimental, so at first glance it looks like the attack never landed. But Windows logged 5 real failed logon events in that same window, and Bob's account ended up locked. The lockout only happens after real authentication attempts reach the domain controller, so the attempts were genuinely processed by Windows even though Hydra's own client-side view didn't reflect it cleanly.
+> **Note on Hydra's output:** Hydra reported connection errors and `0 valid password found`, and its RDP module is marked experimental, so at first glance it looks like the attack never landed. But Windows logged 5 real failed logon events in that same window, and `bob`'s account ended up locked. The lockout only happens after real authentication attempts reach the domain controller, so the attempts were genuinely processed by Windows even though Hydra's own client-side view didn't reflect it cleanly.
 
 ---
 
@@ -83,9 +83,9 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 <br>
 
 **Initial indicators**
-* **Source IP:** 172.16.10.10  
-* **Destination host:** PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)  
-* **Targeted username(s):** bob  
+* **Source IP:** `172.16.10.10`  
+* **Destination host:** `PC1`.lab.local, 192.168.10.20 (Windows 11 endpoint)  
+* **Targeted username(s):** `bob`  
 * **Protocol/port:** RDP/3389  
 
 
@@ -95,16 +95,16 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 #### 2. Pivot (Expending the Scope)
 Using alert artifacts to query the logs for what else happened before, during and after.
 <br>
-* **Pivot on source IP:** 5 login attempts on account bob @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP 172.16.10.10. Single account being hit suggests a brute force. 
-* **Pivot on target account(s):** Focusing on victim account bob, the data suggests there were:
+* **Pivot on source IP:** 5 login attempts on account `bob` @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP `172.16.10.10`. Single account being hit suggests a brute force. 
+* **Pivot on target account(s):** Focusing on victim account `bob`, the data suggests there were:
   * No login attempts (4625) from other IP addresses (distributed attack).
   * No successful logins (4624).
   * No account lockout (4740) events on endpoint. Event 4740 confirmed on Domain Controller DC1 @ 15:29:58 (DC1 not monitored in Wazuh).
-* **Pivot on destination host:** Focusing on machine PC1.lab.local, the data suggests:
-   * 5 login failures from same offending IP 172.16.10.10.
+* **Pivot on destination host:** Focusing on machine `PC1`.lab.local, the data suggests:
+   * 5 login failures from same offending IP `172.16.10.10`.
 * **Success validation:** N/A. Failures only. Attack blocked by reaching the lockout threshold
 * **Post-exploitation check:** N/A
-* **Threat intel enrichment:** N/A. Private IPs cant be enriched. Asset inventory checks confirm IP 172.16.10.10 belongs to red team range.
+* **Threat intel enrichment:** N/A. Private IPs cant be enriched. Asset inventory checks confirm IP `172.16.10.10` belongs to red team range.
 
 <br>
 
@@ -114,15 +114,15 @@ All times are Nov 26, 2026, in UTC.
 
 | Time | Event | Source | Significance |
 |---|---|---|---|
-| 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata (pfSense) | First sighting of the attacker's traffic. PC1 answers 172.16.10.10 on 3389, confirming the port is open and reachable. |
-| 15:28:56.811 | Logon failure #1: bob (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
-| 15:28:56.813 | Logon failure #2: bob | Windows Security log | Automated attempts, roughly 2 ms apart |
-| 15:28:56.815 | Logon failure #3: bob | Windows Security log | |
-| 15:28:59.134 | Logon failure #4: bob | Windows Security log | Second burst after a 2.3 sec pause |
-| 15:28:59.136 | Logon failure #5: bob. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 sec after first failure) |
+| 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata (pfSense) | First sighting of the attacker's traffic. `PC1` answers `172.16.10.10` on 3389, confirming the port is open and reachable. |
+| 15:28:56.811 | Logon failure #1: `bob` (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
+| 15:28:56.813 | Logon failure #2: `bob` | Windows Security log | Automated attempts, roughly 2 ms apart |
+| 15:28:56.815 | Logon failure #3: `bob` | Windows Security log | |
+| 15:28:59.134 | Logon failure #4: `bob` | Windows Security log | Second burst after a 2.3 sec pause |
+| 15:28:59.136 | Logon failure #5: `bob`. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 sec after first failure) |
 | 15:29:00.855 | **First** "ET SCAN Behavioral Unusually fast Terminal Server Traffic" (SID 2001972), severity 7. Fired once. | Suricata (pfSense) | The scan rule needs 20 SYNs, this confirms flood of connection attempts. |
-| 15:29:58 | Account lockout (4740) for bob | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1 sec after the last failure) |
-| 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata (pfSense) | Last observed activity from 172.16.10.10 |
+| 15:29:58 | Account lockout (4740) for `bob` | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1 sec after the last failure) |
+| 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata (pfSense) | Last observed activity from `172.16.10.10` |
 
 **Result:** 5 failed logons, 0 successful logons (no 4624), no post-exploitation. Attack blocked by account lockout. Source IP confirmed as the red team range via asset inventory.
 
@@ -210,8 +210,8 @@ This is the correlation rule built in section 12. It fired once rule `60122` ("L
 
 The five Event ID 4625 entries behind the correlation all point at the same actor and method:
 
-- **Target account:** bob, domain `lab.local`
-- **Source IP:** `172.16.10.10` (Kali)
+- **Target account:** `bob`, domain `lab.local`
+- **Source IP:** ``172.16.10.10`` (Kali)
 - **Logon type:** `3` (network logon), package `NTLM`
 - **Timing:** all five failures landed within about 2.6 seconds, well inside the 60-second window
 
@@ -220,7 +220,7 @@ The five Event ID 4625 entries behind the correlation all point at the same acto
 
 Two Suricata signatures fired, and they're telling different stories:
 
-- **`ET INFO RDP - Response To External Host` (SID 2001330)** fired 55 times. Its own rule logic (`target:src_ip`, response flowing `to_client`) shows this is just PC1's RDP service replying to an external host — a normal side effect of the port forward being hit, not a detection of the brute force itself.
+- **`ET INFO RDP - Response To External Host` (SID 2001330)** fired 55 times. Its own rule logic (`target:src_ip`, response flowing `to_client`) shows this is just `PC1`'s RDP service replying to an external host — a normal side effect of the port forward being hit, not a detection of the brute force itself.
 
   <img width="1732" height="97" alt="image" src="https://github.com/user-attachments/assets/d4c51aaa-a0b1-48e6-b9b8-18fcf941a46f" />
 
@@ -238,7 +238,7 @@ Two Suricata signatures fired, and they're telling different stories:
 
 #### Pivot 3: automated containment
 
-Checking Active Directory after the fact: Bob's account was locked out. The lockout policy from section 10 triggered automatically, with no manual action needed.
+Checking Active Directory after the fact: `bob`'s account was locked out. The lockout policy from section 10 triggered automatically, with no manual action needed.
 
 <img width="311" height="406.5" alt="image" src="https://github.com/user-attachments/assets/5a8919c2-0196-47f8-8753-ae1e2cb7d839" />
 
@@ -248,23 +248,23 @@ Checking Active Directory after the fact: Bob's account was locked out. The lock
 
 | Time (UTC) | Source | Event |
 | :--- | :--- | :--- |
-| `15:28:45` | Kali / Hydra | Attack launched: `hydra -l bob -P password_list_100.txt rdp://172.16.10.2/lab.local` |
-| `15:28:55.785` | PC1 / Event 4625 | Failed logon #1 — bob, NTLM, source `172.16.10.10` |
-| `15:28:55.798` | PC1 / Event 4625 | Failed logon #2 |
+| `15:28:45` | Kali / Hydra | Attack launched: `hydra -l `bob` -P password_list_100.txt rdp://172.16.10.2/lab.local` |
+| `15:28:55.785` | `PC1` / Event 4625 | Failed logon #1 — `bob`, NTLM, source ``172.16.10.10`` |
+| `15:28:55.798` | `PC1` / Event 4625 | Failed logon #2 |
 | `~15:28:55.831` onward | pfSense / Suricata | First `ET INFO RDP - Response To External Host` alerts begin logging |
-| `15:28:56.075` | PC1 / Event 4625 | Failed logon #3 |
-| `15:28:58.098` | PC1 / Event 4625 | Failed logon #4 |
-| `15:28:58.374` | PC1 / Event 4625 | Failed logon #5 — satisfies rule 100100's frequency condition |
+| `15:28:56.075` | `PC1` / Event 4625 | Failed logon #3 |
+| `15:28:58.098` | `PC1` / Event 4625 | Failed logon #4 |
+| `15:28:58.374` | `PC1` / Event 4625 | Failed logon #5 — satisfies rule 100100's frequency condition |
 | `15:28:59.136` | Wazuh | **Rule 100100 fires:** possible brute-force attack detected |
 | `15:29:00.855` | pfSense / Suricata | Behavioral scan threshold fires (SID 2001972) |
 | `15:29:02` | Kali / Hydra | Hydra exits: `0 of 1 target completed, 0 valid password found` |
-| *(post-attack)* | Active Directory | bob found locked out — automated containment confirmed |
+| *(post-attack)* | Active Directory | `bob` found locked out — automated containment confirmed |
 
 ---
 
 ### Conclusion
 
-- **Verdict:** True Positive. A real, externally-sourced brute-force attempt against PC1's RDP service, correctly flagged by the custom correlation rule, confirmed independently at the network layer, and automatically contained by the account lockout policy before any analyst had to step in.
+- **Verdict:** True Positive. A real, externally-sourced brute-force attempt against `PC1`'s RDP service, correctly flagged by the custom correlation rule, confirmed independently at the network layer, and automatically contained by the account lockout policy before any analyst had to step in.
 - **MITRE ATT&CK:** T1110 (Brute Force), specifically T1110.001 (Password Guessing) — multiple passwords tried against one known username.
 - **On Hydra's own output:** it reported no valid password found and connection errors, but that's a limitation of Hydra's experimental RDP module reporting back to the attacker, not a sign the attack had no effect. The failed logons and the resulting lockout show the attempts genuinely reached Windows.
 
@@ -273,11 +273,11 @@ Checking Active Directory after the fact: Bob's account was locked out. The lock
 
 **Next steps (analyst actions)**
 
-The lockout contained the account, but the source IP is still able to reach PC1's RDP port. A real analyst would typically:
+The lockout contained the account, but the source IP is still able to reach `PC1`'s RDP port. A real analyst would typically:
 
-1. **Block the source IP at the firewall**. Add 172.16.10.10 to a pfSense alias and a block rule on the WAN interface, so it can't retry or probe other accounts.
+1. **Block the source IP at the firewall**. Add `172.16.10.10` to a pfSense alias and a block rule on the WAN interface, so it can't retry or probe other accounts.
 2. **Check for a wider pattern** — query Wazuh for any other accounts the same source IP touched, to rule out a wider spray rather than a single-account attempt.
-3. **Confirm with the account owner** before unlocking Bob, since lockout alone doesn't confirm the password wasn't eventually guessed.
+3. **Confirm with the account owner** before unlocking `bob`, since lockout alone doesn't confirm the password wasn't eventually guessed.
 4. **Escalate or close the alert** per whatever runbook/playbook exists, with this investigation as supporting evidence.
 
 
