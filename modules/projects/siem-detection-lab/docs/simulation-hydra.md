@@ -173,9 +173,14 @@ If this wasn't a simulation by the red team:
 * Time to contain: Less than 1 sec. (rule 100100 possible brute-force to 4740 lockout on DC1)
 
 
+<br>
 
-
-
+**Supporting data:**
+<img width="2519" height="944" alt="image" src="https://github.com/user-attachments/assets/947eeb31-e111-4ed1-9858-33921dcd04fd" />
+<img width="2522" height="826" alt="image" src="https://github.com/user-attachments/assets/be70be8b-4bc8-4b72-8433-92de4a892178" />
+<img width="2518" height="829" alt="image" src="https://github.com/user-attachments/assets/eaf1e502-b35d-48b1-8b14-3680aaba3ad9" />
+<img width="2522" height="826" alt="image" src="https://github.com/user-attachments/assets/559ed13c-1a54-471d-a5a6-119e82b4b3b3" />
+<img width="311" height="406.5" alt="image" src="https://github.com/user-attachments/assets/5a8919c2-0196-47f8-8753-ae1e2cb7d839" />
 
 
 
