@@ -118,10 +118,10 @@ All times are Nov 26, 2026. *(State the time zone, ideally UTC.)*
 | 15:28:56.811 | Logon failure #1: `bob` (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
 | 15:28:56.813 | Logon failure #2: `bob` | Windows Security log | Automated attempts, roughly 2 ms apart |
 | 15:28:56.815 | Logon failure #3: `bob` | Windows Security log | |
-| 15:28:59.134 | Logon failure #4: `bob` | Windows Security log | Second burst after a ~2.3 s pause |
-| 15:28:59.136 | Logon failure #5: `bob`. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 s after first failure) |
+| 15:28:59.134 | Logon failure #4: `bob` | Windows Security log | Second burst after a ~2.3 sec pause |
+| 15:28:59.136 | Logon failure #5: `bob`. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 ssec after first failure) |
 | 15:29:00.855 | **First** "ET SCAN Behavioral Unusually fast Terminal Server Traffic" (SID 2001972), severity 7. Fired once. | Suricata (pfSense) | The scan rule needs 20 SYNs, so it fires after the failures despite the traffic starting earlier. Confirms the connection flood. |
-| 15:29:58 | Account lockout (4740) for `bob` | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. See the time note below. |
+| 15:29:58 | Account lockout (4740) for `bob` | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1sec after the last failure) |
 | 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata (pfSense) | Last observed activity from 172.16.10.10 |
 
 **Result:** 5 failed logons, 0 successful logons (no 4624), no post-exploitation. Attack blocked by account lockout. Source IP confirmed as the red team range via asset inventory.
