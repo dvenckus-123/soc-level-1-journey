@@ -169,7 +169,7 @@ If this wasn't a simulation by the red team:
 
 * **Response metrics:**
 
-* Time to detect:
+* Time to detect: About 2.3 sec. (first 4625 logon failure to rule 100100 possible brute-force)
 * Time to contain:
 
 
