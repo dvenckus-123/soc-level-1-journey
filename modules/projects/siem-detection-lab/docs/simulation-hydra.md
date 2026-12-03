@@ -146,16 +146,16 @@ All times are Nov 26, 2026, in UTC.
 | Brute-force pattern | Yes | Custom rule 100100 (severity 10) |
 | Account lockout | No | DC1 is not monitored in Wazuh |
 
-<br>
-
 **Gaps:**
- 1. DC1 is not monitored in Wazuh, so the lockout (4740) was not seen in Wazuh SIEM.
+ 1. DC1 is not monitored in Wazuh, so the lockout (4740) was not seen in SIEM.
  2. Suricata IDS SID 2001330 produced 54 alerts for one event, which is noisy.
  3. No alert combines network scan and logon failures into one incident. 
 
+<br>
+
 * **Containment and remediation:**
-  * **Immediate:**
-  * **Long-term:**
+  * **Immediate:** If this wasn't a simulation, source IP `172.16.10.10` would need to blocked at the perimeter firewall. User account `bob` would get a password reset before the account can be unlocked and NAT port forward rule for 3389 would need to be deleted.
+  * **Long-term:** Implement a VPN on pfSense such as WireGuard so the public internet can no longer see or reach the 3389 port at all. With WireGuard a connection is rejected immediately unless the device has a valid private key. Bots cannot even attempt a Windows username/password guess.
 
 
 
