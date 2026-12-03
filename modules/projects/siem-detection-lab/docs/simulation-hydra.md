@@ -1,6 +1,6 @@
 ## Attack Simulation: RDP Brute Force Against Bob
 
-**Goal:** run a real brute-force attempt against the domain account `bob` from Kali, then investigate it the way an analyst would: alert, pivot, timeline, conclusion.
+**Goal:** run a real brute-force attempt against the domain account bob from Kali, then investigate it the way an analyst would: alert, pivot, timeline, conclusion.
 
 ### Setup
 
@@ -30,7 +30,7 @@ Alert > pivot > timeline > conclusion.
 
 <br>
 
-#### <u>1. Alert (The Trigger)</u>
+#### 1. Alert (The Trigger)
 
 Documenting the initial detection and baseline facts.
 
@@ -115,13 +115,13 @@ All times are Nov 26, 2026, in UTC.
 | Time | Event | Source | Significance |
 |---|---|---|---|
 | 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata (pfSense) | First sighting of the attacker's traffic. PC1 answers 172.16.10.10 on 3389, confirming the port is open and reachable. |
-| 15:28:56.811 | Logon failure #1: `bob` (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
-| 15:28:56.813 | Logon failure #2: `bob` | Windows Security log | Automated attempts, roughly 2 ms apart |
-| 15:28:56.815 | Logon failure #3: `bob` | Windows Security log | |
-| 15:28:59.134 | Logon failure #4: `bob` | Windows Security log | Second burst after a 2.3 sec pause |
-| 15:28:59.136 | Logon failure #5: `bob`. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 sec after first failure) |
+| 15:28:56.811 | Logon failure #1: bob (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
+| 15:28:56.813 | Logon failure #2: bob | Windows Security log | Automated attempts, roughly 2 ms apart |
+| 15:28:56.815 | Logon failure #3: bob | Windows Security log | |
+| 15:28:59.134 | Logon failure #4: bob | Windows Security log | Second burst after a 2.3 sec pause |
+| 15:28:59.136 | Logon failure #5: bob. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 sec after first failure) |
 | 15:29:00.855 | **First** "ET SCAN Behavioral Unusually fast Terminal Server Traffic" (SID 2001972), severity 7. Fired once. | Suricata (pfSense) | The scan rule needs 20 SYNs, this confirms flood of connection attempts. |
-| 15:29:58 | Account lockout (4740) for `bob` | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1 sec after the last failure) |
+| 15:29:58 | Account lockout (4740) for bob | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1 sec after the last failure) |
 | 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata (pfSense) | Last observed activity from 172.16.10.10 |
 
 **Result:** 5 failed logons, 0 successful logons (no 4624), no post-exploitation. Attack blocked by account lockout. Source IP confirmed as the red team range via asset inventory.
@@ -129,9 +129,15 @@ All times are Nov 26, 2026, in UTC.
 
 
 
+#### 4. Conclusion (Assessment & Remediation)
 
-
-
+* **Verdict:**
+* **Root cause and impact:**
+* **ATT&CK mapping:**
+* **Detection assessment:**
+* **Containment and remediation:**
+  * **Immediate:**
+  * **Long-term:**
 
 
 
@@ -204,7 +210,7 @@ This is the correlation rule built in section 12. It fired once rule `60122` ("L
 
 The five Event ID 4625 entries behind the correlation all point at the same actor and method:
 
-- **Target account:** `bob`, domain `lab.local`
+- **Target account:** bob, domain `lab.local`
 - **Source IP:** `172.16.10.10` (Kali)
 - **Logon type:** `3` (network logon), package `NTLM`
 - **Timing:** all five failures landed within about 2.6 seconds, well inside the 60-second window
@@ -243,7 +249,7 @@ Checking Active Directory after the fact: Bob's account was locked out. The lock
 | Time (UTC) | Source | Event |
 | :--- | :--- | :--- |
 | `15:28:45` | Kali / Hydra | Attack launched: `hydra -l bob -P password_list_100.txt rdp://172.16.10.2/lab.local` |
-| `15:28:55.785` | PC1 / Event 4625 | Failed logon #1 — `bob`, NTLM, source `172.16.10.10` |
+| `15:28:55.785` | PC1 / Event 4625 | Failed logon #1 — bob, NTLM, source `172.16.10.10` |
 | `15:28:55.798` | PC1 / Event 4625 | Failed logon #2 |
 | `~15:28:55.831` onward | pfSense / Suricata | First `ET INFO RDP - Response To External Host` alerts begin logging |
 | `15:28:56.075` | PC1 / Event 4625 | Failed logon #3 |
@@ -252,7 +258,7 @@ Checking Active Directory after the fact: Bob's account was locked out. The lock
 | `15:28:59.136` | Wazuh | **Rule 100100 fires:** possible brute-force attack detected |
 | `15:29:00.855` | pfSense / Suricata | Behavioral scan threshold fires (SID 2001972) |
 | `15:29:02` | Kali / Hydra | Hydra exits: `0 of 1 target completed, 0 valid password found` |
-| *(post-attack)* | Active Directory | `bob` found locked out — automated containment confirmed |
+| *(post-attack)* | Active Directory | bob found locked out — automated containment confirmed |
 
 ---
 
