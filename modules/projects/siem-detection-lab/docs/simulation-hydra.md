@@ -106,6 +106,8 @@ Using alert artifacts to query the logs for what else happened before, during an
 * **Post-exploitation check:** N/A
 * **Threat intel enrichment:** N/A. Private IPs cant be enriched. Asset inventory checks confirm IP 172.16.10.10 belongs to red team range.
 
+<br>
+
 #### 3. Timeline (Chronological Reconstruction)
 
 All times are Nov 26, 2026, in UTC.
